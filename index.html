@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Krish Bank - Advanced Banking System 💼🏦</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #020617, #0f172a);
+      color: #f8fafc;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body.light {
+      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+      color: #1e293b;
+    }
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #8b5cf6;
+      text-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+      transition: transform 0.3s ease;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .btn-3d {
+      background: linear-gradient(145deg, #8b5cf6, #6d2829);
+      border-radius: 9999px;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.5), inset -2px -2px 5px rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      color: white;
+    }
+    .btn-3d:hover {
+      background: linear-gradient(145deg, #6d2829, #8b5cf6);
+      box-shadow: 0 15px 40px rgba(139, 92, 246, 0.8), inset -1px -1px 3px rgba(255, 255, 255, 0.3);
+      transform: scale(1.15);
+    }
+    input, select {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      border-radius: 0.75rem;
+      color: #f8fafc;
+      padding: 0.75rem 1.5rem;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+    body.light input, body.light select {
+      background: rgba(0, 0, 0, 0.1);
+      color: #1e293b;
+    }
+    input::placeholder {
+      color: #cbd5e1;
+    }
+    body.light input::placeholder {
+      color: #64748b;
+    }
+    .toast {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(31, 41, 55, 0.9);
+      color: #f8fafc;
+      padding: 1rem 2rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: all 0.4s ease;
+      z-index: 10000;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .toast.success {
+      background: rgba(139, 92, 246, 0.9);
+    }
+    .toast.error {
+      background: rgba(239, 68, 68, 0.9);
+    }
+    .profile-pic {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 4px solid #8b5cf6;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .profile-pic:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    }
+    .sidebar {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease;
+    }
+    .sidebar.hidden {
+      transform: translateX(-100%);
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .modal-bg.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-content {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 2.5rem;
+      border-radius: 1.5rem;
+      max-width: 450px;
+      width: 90vw;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      transform: scale(0.8);
+      transition: transform 0.4s ease;
+    }
+    .modal-bg.show .modal-content {
+      transform: scale(1);
+    }
+    body.light .modal-content {
+      background: rgba(0, 0, 0, 0.1);
+      color: #1e293b;
+    }
+    .progress-ring {
+      transform: rotate(-90deg);
+    }
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.5s ease;
+    }
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        width: 250px;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+      }
+      .main-content {
+        margin-left: 0;
+      }
+    }
+
+    /* New Login Page Styles */
+    .login-container {
+      display: flex;
+      min-height: calc(100vh - 80px);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .login-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+    }
+    .login-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .bank-card {
+      width: 360px;
+      height: 220px;
+      border-radius: 20px;
+      perspective: 1000px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1s;
+    }
+    .bank-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+    }
+    .bank-card:hover .bank-card-inner {
+      transform: rotateY(180deg);
+    }
+    .bank-card-front, .bank-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(139, 92, 246, 0.4);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bank-card-front {
+      background: linear-gradient(135deg, #8b5cf6, #6d2829);
+      color: white;
+    }
+    .bank-card-back {
+      background: linear-gradient(135deg, #6d2829, #8b5cf6);
+      color: white;
+      transform: rotateY(180deg);
+    }
+    .card-chip {
+      width: 50px;
+      height: 40px;
+      background: linear-gradient(135deg, #ffd700, #b8860b);
+      border-radius: 8px;
+    }
+    .card-number {
+      font-family: 'Courier New', monospace;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin: 1rem 0;
+    }
+    .card-details {
+      display: flex;
+      justify-content: space-between;
+    }
+    .card-holder, .card-expiry {
+      font-size: 0.9rem;
+    }
+    .card-magnetic-strip {
+      height: 40px;
+      background: #1a1a1a;
+      margin: 1rem 0;
+    }
+    .card-signature {
+      height: 30px;
+      background: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      font-style: italic;
+      color: #1a1a1a;
+      font-size: 0.8rem;
+    }
+    .card-cvv {
+      text-align: right;
+      padding-right: 10px;
+    }
+    .card-logo {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    .login-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+      max-width: 500px;
+    }
+    .feature-item {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: all 0.3s ease;
+    }
+    .feature-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .feature-icon {
+      font-size: 1.5rem;
+    }
+    .feature-text {
+      font-size: 0.9rem;
+    }
+    .floating-label-group {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+    .floating-label {
+      position: absolute;
+      top: 0.75rem;
+      left: 1.5rem;
+      color: #cbd5e1;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+    input:focus + .floating-label,
+    input:not(:placeholder-shown) + .floating-label {
+      top: -1.25rem;
+      left: 0.75rem;
+      font-size: 0.75rem;
+      color: #8b5cf6;
+    }
+    body.light input:focus + .floating-label,
+    body.light input:not(:placeholder-shown) + .floating-label {
+      color: #6d28d9;
+    }
+    .password-toggle {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .password-toggle:hover {
+      transform: scale(1.2);
+    }
+    .login-animation {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      opacity: 0.3;
+    }
+    .login-heading {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #8b5cf6, #6d2829);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .login-subheading {
+      font-size: 1rem;
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+      max-width: 500px;
+      text-align: center;
+    }
+    body.light .login-subheading {
+      color: #64748b;
+    }
+    @media (max-width: 1024px) {
+      .login-container {
+        flex-direction: column;
+      }
+      .login-left, .login-right {
+        width: 100%;
+        padding: 1rem;
+      }
+      .login-features {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+  <div id="login-animation" class="login-animation"></div>
+
+  <header class="flex justify-between items-center p-6">
+    <h1 class="animate-pulse">Krish Bank 💼🏦</h1>
+    <div class="flex items-center gap-4">
+      <button id="theme-toggle" aria-label="Toggle Theme" class="btn-3d">🌙</button>
+      <button id="lang-toggle" aria-label="Toggle Language" class="btn-3d">EN/हिंदी</button>
+      <button id="sidebar-toggle" aria-label="Toggle Sidebar" class="btn-3d md:hidden">☰</button>
+    </div>
+  </header>
+
+  <div class="flex min-h-[calc(100vh-80px)]">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar w-64 p-6 space-y-4 hidden md:block">
+      <button class="sidebar-btn btn-3d w-full text-left active" data-tab="view-account">👁️ View Account</button>
+      <button class="sidebar-btn btn-3d w-full text-left" data-tab="deposit-money">💰 Deposit</button>
+      <button class="sidebar-btn btn-3d w-full text-left" data-tab="withdraw-money">💸 Withdraw</button>
+      <button class="sidebar-btn btn-3d w-full text-left" data-tab="transfer-money">🔄 Transfer</button>
+      <button class="sidebar-btn btn-3d w-full text-left" data-tab="savings-goal">🎯 Savings Goal</button>
+    </aside>
+
+    <main class="main-content flex-1 p-6 space-y-8">
+      <!-- Login Section -->
+      <section id="login-section" class="hidden">
+        <div class="login-container">
+          <div class="login-left">
+            <h2 class="login-heading">Welcome to Krish Bank</h2>
+            <p class="login-subheading">Secure, fast, and reliable banking services at your fingertips. Login to access your account.</p>
+            
+            <div class="login-features">
+              <div class="feature-item">
+                <span class="feature-icon">🔒</span>
+                <span class="feature-text">Bank-level security</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">⚡</span>
+                <span class="feature-text">Instant transactions</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">🌐</span>
+                <span class="feature-text">24/7 global access</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">💳</span>
+                <span class="feature-text">Virtual cards</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="login-right">
+            <div class="glass-card max-w-md w-full">
+              <div class="bank-card mb-8">
+                <div class="bank-card-inner">
+                  <div class="bank-card-front">
+                    <div class="card-chip"></div>
+                    <div class="card-number">•••• •••• •••• 4242</div>
+                    <div class="card-details">
+                      <div class="card-holder">KRISH BANK</div>
+                      <div class="card-expiry">12/25</div>
+                    </div>
+                    <div class="card-logo">KB</div>
+                  </div>
+                  <div class="bank-card-back">
+                    <div class="card-magnetic-strip"></div>
+                    <div class="card-signature">Authorized Signature</div>
+                    <div class="card-cvv">CVV: 123</div>
+                    <div class="card-logo">KB</div>
+                  </div>
+                </div>
+              </div>
+              
+              <h2 class="text-4xl font-bold mb-6 text-center">Login 🔐</h2>
+              <div class="space-y-6">
+                <div class="floating-label-group">
+                  <input id="login-acc-num" type="number" placeholder=" " autocomplete="username" required class="hover:bg-opacity-20" />
+                  <label class="floating-label">Account Number</label>
+                </div>
+                
+                <div class="floating-label-group relative">
+                  <input id="login-password" type="password" placeholder=" " autocomplete="current-password" required class="hover:bg-opacity-20" />
+                  <label class="floating-label">Password</label>
+                  <span id="login-pw-toggle" class="password-toggle absolute right-3 top-3 text-xl" title="Show/Hide Password">👁️</span>
+                </div>
+                
+                <button id="login-btn" class="btn-3d w-full">Login 🔓</button>
+                <button id="create-account-btn" class="btn-3d w-full bg-green-600 hover:bg-green-700">Create Account 🆕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MFA Section -->
+      <section id="mfa-section" class="glass-card max-w-md mx-auto hidden">
+        <h2 class="text-4xl font-bold mb-6 text-center">MFA 🔐</h2>
+        <p class="mb-6 text-center">Enter the 6-digit code (Demo: <strong>123456</strong>)</p>
+        <input id="mfa-code" type="text" maxlength="6" placeholder="6-digit code" inputmode="numeric" pattern="[0-9]{6}" class="text-center text-3xl tracking-widest hover:bg-opacity-20" />
+        <button id="mfa-verify-btn" class="btn-3d mt-6 w-full">Verify ✅</button>
+        <button id="mfa-cancel-btn" class="btn-3d mt-2 w-full bg-red-600 hover:bg-red-700">Cancel ❌</button>
+      </section>
+
+      <!-- Dashboard Section -->
+      <section id="dashboard-section" class="hidden space-y-8">
+        <!-- User Profile -->
+        <div class="glass-card flex flex-col sm:flex-row items-center gap-8">
+          <div class="relative">
+            <img id="profile-pic" class="profile-pic" src="https://i.pravatar.cc/100" alt="User Avatar" title="Upload new avatar" tabindex="0" />
+            <input type="file" id="avatar-upload" accept="image/*" class="hidden" />
+          </div>
+          <div class="flex-grow space-y-4">
+            <h2 class="text-3xl font-bold">Welcome, <span id="user-name-display" class="text-sky-400">User</span>! 🎉</h2>
+            <p><strong>Account:</strong> <span id="user-acc-num"></span></p>
+            <p><strong>Balance:</strong> <span id="user-balance" class="font-mono text-2xl">$0.00</span></p>
+            <p><strong>Savings Goal:</strong></p>
+            <div class="relative w-24 h-24">
+              <svg class="progress-ring" width="96" height="96">
+                <circle class="progress-ring__circle" stroke="#8b5cf6" stroke-width="8" fill="transparent" r="44" cx="48" cy="48" />
+              </svg>
+              <p id="savings-text" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-sm font-semibold"></p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3">
+            <button id="logout-btn" class="btn-3d bg-red-600 hover:bg-red-700">Logout 🚪</button>
+            <button id="change-password-btn" class="btn-3d bg-yellow-600 hover:bg-yellow-700">Change Password 🔒</button>
+          </div>
+        </div>
+
+        <!-- Tab Contents -->
+        <div id="tab-contents" class="space-y-8">
+          <!-- View Account -->
+          <section id="view-account" class="tab-content">
+            <h3 class="text-2xl font-bold mb-4">Account Details 📝</h3>
+            <div id="account-details" class="p-6 bg-gray-800/50 rounded-xl"></div>
+          </section>
+
+          <!-- Deposit Money -->
+          <section id="deposit-money" class="tab-content hidden">
+            <h3 class="text-2xl font-bold mb-4">Deposit 💰</h3>
+            <input id="deposit-amount" type="number" min="0.01" step="0.01" placeholder="Amount to deposit" class="hover:bg-opacity-20" />
+            <button id="deposit-btn" class="btn-3d mt-4">Deposit Now</button>
+          </section>
+
+          <!-- Withdraw Money -->
+          <section id="withdraw-money" class="tab-content hidden">
+            <h3 class="text-2xl font-bold mb-4">Withdraw 💸</h3>
+            <input id="withdraw-amount" type="number" min="0.01" step="0.01" placeholder="Amount to withdraw" class="hover:bg-opacity-20" />
+            <button id="withdraw-btn" class="btn-3d mt-4">Withdraw Now</button>
+          </section>
+
+          <!-- Transfer Money -->
+          <section id="transfer-money" class="tab-content hidden">
+            <h3 class="text-2xl font-bold mb-4">Transfer 🔄</h3>
+            <input id="transfer-to-acc" type="number" placeholder="Destination Account Number" class="hover:bg-opacity-20" />
+            <input id="transfer-amount" type="number" min="0.01" step="0.01" placeholder="Amount to transfer" class="hover:bg-opacity-20" />
+            <button id="transfer-btn" class="btn-3d mt-4">Send Transfer</button>
+          </section>
+
+          <!-- Savings Goal -->
+          <section id="savings-goal" class="tab-content hidden">
+            <h3 class="text-2xl font-bold mb-4">Savings Goal 🎯</h3>
+            <input id="savings-goal-amount" type="number" min="1" placeholder="Set your savings goal" class="hover:bg-opacity-20" />
+            <button id="savings-goal-btn" class="btn-3d mt-4">Update Goal</button>
+          </section>
+        </div>
+
+        <!-- Transaction History -->
+        <section class="glass-card">
+          <h3 class="text-2xl font-bold mb-4">Transaction History 📜</h3>
+          <div class="flex gap-4 mb-4">
+            <input id="transaction-search" type="text" placeholder="Search transactions..." class="hover:bg-opacity-20" />
+            <select id="transaction-filter" class="hover:bg-opacity-20">
+              <option value="all">All</option>
+              <option value="deposit">Deposit</option>
+              <option value="withdraw">Withdraw</option>
+              <option value="transfer_sent">Transfer Sent</option>
+              <option value="transfer_received">Transfer Received</option>
+            </select>
+            <button id="export-transactions-btn" class="btn-3d">Export CSV 📥</button>
+          </div>
+          <ul id="transaction-history" class="max-h-80 overflow-y-auto space-y-2 text-sm"></ul>
+        </section>
+
+        <!-- Balance Chart -->
+        <section class="glass-card">
+          <h3 class="text-2xl font-bold mb-4">Balance History 📈</h3>
+          <canvas id="balance-chart" aria-label="Balance History Chart" role="img"></canvas>
+        </section>
+      </section>
+
+      <!-- Change Password Modal -->
+      <div id="change-password-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="change-password-title" tabindex="-1" hidden>
+        <div class="modal-content">
+          <h2 id="change-password-title" class="modal-header">Change Password 🔒</h2>
+          <div class="space-y-6">
+            <input id="current-password" type="password" placeholder="Current Password" autocomplete="current-password" class="hover:bg-opacity-20" />
+            <input id="new-password" type="password" placeholder="New Password" autocomplete="new-password" class="hover:bg-opacity-20" />
+            <input id="confirm-password" type="password" placeholder="Confirm New Password" autocomplete="new-password" class="hover:bg-opacity-20" />
+            <p id="password-strength" class="text-sm text-gray-400"></p>
+            <div class="flex justify-between items-center">
+              <button id="change-password-save" class="btn-3d">Save Password</button>
+              <button id="change-password-cancel" class="btn-3d bg-red-600 hover:bg-red-700">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Create Account Modal -->
+      <div id="create-account-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="create-account-title" tabindex="-1" hidden>
+        <div class="modal-content">
+          <h2 id="create-account-title" class="modal-header">Create New Account 🆕</h2>
+          <div class="space-y-6">
+            <input id="create-acc-name" type="text" placeholder="Full Name" autocomplete="name" required class="hover:bg-opacity-20" />
+            <input id="create-acc-num" type="number" placeholder="Account Number" autocomplete="off" required class="hover:bg-opacity-20" />
+            <div class="relative">
+              <input id="create-password" type="password" placeholder="Password" autocomplete="new-password" required class="hover:bg-opacity-20" />
+              <span id="create-pw-toggle" class="password-toggle absolute right-3 top-3 text-xl" title="Show/Hide Password">👁️</span>
+            </div>
+            <input id="create-confirm-password" type="password" placeholder="Confirm Password" autocomplete="new-password" required class="hover:bg-opacity-20" />
+            <p id="create-password-strength" class="text-sm text-gray-400"></p>
+            <div class="flex justify-between items-center">
+              <button id="create-account-save" class="btn-3d bg-green-600 hover:bg-green-700">Create Account</button>
+              <button id="create-account-cancel" class="btn-3d bg-red-600 hover:bg-red-700">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logout Confirmation Modal -->
+      <div id="logout-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="logout-title" tabindex="-1" hidden>
+        <div class="modal-content">
+          <h2 id="logout-title" class="modal-header">Confirm Logout</h2>
+          <p>Are you sure you want to logout, <span id="logout-user-name"></span>?</p>
+          <div class="flex justify-end gap-4 mt-6">
+            <button id="logout-confirm-btn" class="btn-3d bg-red-600 hover:bg-red-700">Logout</button>
+            <button id="logout-cancel-btn" class="btn-3d">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast Notification -->
+      <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <span id="toast-icon" aria-hidden="true"></span>
+        <span id="toast-message"></span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // ======== GLOBAL STATE ========
+      const accountsKey = 'krish_bank_accounts';
+      const loggedInKey = 'krish_bank_logged_in';
+      const onboardingKey = 'krish_bank_onboarded';
+      const LANGS = { en: 'English', hi: 'हिंदी' };
+      let language = localStorage.getItem('krish_bank_lang') || 'en';
+      let accounts = new Map();
+      let loggedInUser = null;
+      let balanceChart = null;
+
+      // ======== UI ELEMENTS ========
+      const body = document.body;
+      const loginSection = document.getElementById('login-section');
+      const mfaSection = document.getElementById('mfa-section');
+      const dashboardSection = document.getElementById('dashboard-section');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarToggle = document.getElementById('sidebar-toggle');
+      const loginAccInput = document.getElementById('login-acc-num');
+      const loginPwInput = document.getElementById('login-password');
+      const loginPwToggle = document.getElementById('login-pw-toggle');
+      const loginBtn = document.getElementById('login-btn');
+      const createAccountBtn = document.getElementById('create-account-btn');
+      const mfaCodeInput = document.getElementById('mfa-code');
+      const mfaVerifyBtn = document.getElementById('mfa-verify-btn');
+      const mfaCancelBtn = document.getElementById('mfa-cancel-btn');
+      const profilePic = document.getElementById('profile-pic');
+      const avatarUploadInput = document.getElementById('avatar-upload');
+      const userNameDisplay = document.getElementById('user-name-display');
+      const userAccNumDisplay = document.getElementById('user-acc-num');
+      const userBalanceDisplay = document.getElementById('user-balance');
+      const savingsProgressCircle = document.querySelector('.progress-ring__circle');
+      const savingsText = document.getElementById('savings-text');
+      const logoutBtn = document.getElementById('logout-btn');
+      const changePasswordBtn = document.getElementById('change-password-btn');
+      const sidebarBtns = document.querySelectorAll('.sidebar-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+      const accountDetailsDiv = document.getElementById('account-details');
+      const transactionHistoryUl = document.getElementById('transaction-history');
+      const transactionSearch = document.getElementById('transaction-search');
+      const transactionFilter = document.getElementById('transaction-filter');
+      const exportTransactionsBtn = document.getElementById('export-transactions-btn');
+      const depositAmountInput = document.getElementById('deposit-amount');
+      const depositBtn = document.getElementById('deposit-btn');
+      const withdrawAmountInput = document.getElementById('withdraw-amount');
+      const withdrawBtn = document.getElementById('withdraw-btn');
+      const transferToAccInput = document.getElementById('transfer-to-acc');
+      const transferAmountInput = document.getElementById('transfer-amount');
+      const transferBtn = document.getElementById('transfer-btn');
+      const savingsGoalInput = document.getElementById('savings-goal-amount');
+      const savingsGoalBtn = document.getElementById('savings-goal-btn');
+      const changePasswordModal = document.getElementById('change-password-modal');
+      const currentPasswordInput = document.getElementById('current-password');
+      const newPasswordInput = document.getElementById('new-password');
+      const confirmPasswordInput = document.getElementById('confirm-password');
+      const passwordStrength = document.getElementById('password-strength');
+      const changePasswordSaveBtn = document.getElementById('change-password-save');
+      const changePasswordCancelBtn = document.getElementById('change-password-cancel');
+      const createAccountModal = document.getElementById('create-account-modal');
+      const createAccNameInput = document.getElementById('create-acc-name');
+      const createAccNumInput = document.getElementById('create-acc-num');
+      const createPasswordInput = document.getElementById('create-password');
+      const createConfirmPasswordInput = document.getElementById('create-confirm-password');
+      const createPwToggle = document.getElementById('create-pw-toggle');
+      const createPasswordStrength = document.getElementById('create-password-strength');
+      const createAccountSaveBtn = document.getElementById('create-account-save');
+      const createAccountCancelBtn = document.getElementById('create-account-cancel');
+      const logoutModal = document.getElementById('logout-modal');
+      const logoutUserNameSpan = document.getElementById('logout-user-name');
+      const logoutConfirmBtn = document.getElementById('logout-confirm-btn');
+      const logoutCancelBtn = document.getElementById('logout-cancel-btn');
+      const toast = document.getElementById('toast');
+      const toastIcon = document.getElementById('toast-icon');
+      const toastMessage = document.getElementById('toast-message');
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const langToggleBtn = document.getElementById('lang-toggle');
+      const balanceChartCtx = document.getElementById('balance-chart').getContext('2d');
+      const loginAnimation = document.getElementById('login-animation');
+
+      // ======== UTILS ========
+      function saveAccounts() {
+        localStorage.setItem(accountsKey, JSON.stringify([...accounts.entries()]));
+      }
+      function loadAccounts() {
+        const raw = localStorage.getItem(accountsKey);
+        if (raw) {
+          try {
+            const arr = JSON.parse(raw);
+            accounts = new Map(arr);
+          } catch {
+            accounts = new Map();
+          }
+        }
+      }
+      function saveLoggedIn(accNum) {
+        localStorage.setItem(loggedInKey, accNum);
+      }
+      function clearLoggedIn() {
+        localStorage.removeItem(loggedInKey);
+      }
+      function loadLoggedIn() {
+        const accNum = localStorage.getItem(loggedInKey);
+        if (accNum && accounts.has(Number(accNum))) return Number(accNum);
+        return null;
+      }
+      function showToast(message, type = 'info') {
+        const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+        toastIcon.textContent = icons[type] || '';
+        toastMessage.textContent = message;
+        toast.className = `toast show ${type}`;
+        gsap.fromTo(toast, { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.4 });
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => {
+          gsap.to(toast, { opacity: 0, x: 20, duration: 0.4, onComplete: () => {
+            toast.className = 'toast';
+          }});
+        }, 3500);
+      }
+      function formatCurrency(val) {
+        return `$${val.toFixed(2)}`;
+      }
+      function validateAmount(val) {
+        return typeof val === 'number' && val > 0 && !isNaN(val);
+      }
+      function validatePassword(password) {
+        const hasLength = password.length >= 8;
+        const hasUpper = /[A-Z]/.test(password);
+        const hasLower = /[a-z]/.test(password);
+        const hasNumber = /[0-9]/.test(password);
+        const strength = hasLength && hasUpper && hasLower && hasNumber ? 'Strong' : 
+                        hasLength && (hasUpper || hasLower || hasNumber) ? 'Medium' : 'Weak';
+        return { isValid: hasLength, strength };
+      }
+
+      // ======== THEME MANAGEMENT ========
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          body.classList.remove('light');
+          themeToggleBtn.textContent = '🌙';
+          particlesJS('particles-js', {
+            particles: { number: { value: 80 }, color: { value: '#8b5cf6' }, size: { value: 3 }, line_linked: { enable: true, color: '#8b5c76', opacity: 0.4 } },
+            interactivity: { events: { onhover: { enable: true, mode: 'repulse' } } }
+          });
+        } else {
+          body.classList.add('light');
+          themeToggleBtn.textContent = '☀️';
+          particlesJS('particles-js', {
+            particles: { number: { value: 80 }, color: { value: '#8b5c76' }, size: { value: 3 }, line_linked: { enable: true, color: '#8b5c76', opacity: 0.4 } },
+            interactivity: { events: { onhover: { enable: true, mode: 'repulse' } } }
+          });
+        }
+      }
+      function toggleTheme() {
+        const newTheme = body.classList.contains('light') ? 'dark' : 'light';
+        gsap.to(body, { opacity: 0, duration: 0.3, onComplete: () => {
+          applyTheme(newTheme);
+          localStorage.setItem('krish_bank_theme', newTheme);
+          gsap.to(body, { opacity: 1, duration: 0.3 });
+        }});
+      }
+      function loadTheme() {
+        const saved = localStorage.getItem('krish_bank_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        applyTheme(saved);
+      }
+
+      // ======== LANGUAGE MANAGEMENT ========
+      const translations = {
+        en: {
+          login_title: 'Login to Krish Bank 🔐',
+          acc_num_placeholder: 'Account Number',
+          password_placeholder: 'Password',
+          login_btn: 'Login 🔓',
+          create_account_btn: 'Create Account 🆕',
+          mfa_title: 'Multi-factor Authentication',
+          mfa_instructions: 'Enter the 6-digit code sent to your registered device. (Demo code: 123456)',
+          mfa_verify: 'Verify ✅',
+          mfa_cancel: 'Cancel ❌',
+          welcome: 'Welcome',
+          account_number: 'Account Number',
+          balance: 'Balance',
+          savings_goal: 'Savings Goal',
+          logout: 'Logout 🚪',
+          change_password: 'Change Password 🔒',
+          tabs: ['View Account 👁️', 'Deposit 💰', 'Withdraw 💸', 'Transfer 🔄', 'Savings Goal 🎯'],
+          deposit_now: 'Deposit Now',
+          withdraw_now: 'Withdraw Now',
+          send_transfer: 'Send Transfer',
+          transaction_history: 'Transaction History 📜',
+          balance_history: 'Balance History 📈',
+          change_password_title: 'Change Password 🔒',
+          current_password: 'Current Password',
+          new_password: 'New Password',
+          confirm_password: 'Confirm New Password',
+          save_password: 'Save Password',
+          cancel: 'Cancel',
+          create_account_title: 'Create New Account 🆕',
+          create_acc_name: 'Full Name',
+          create_acc_num: 'Account Number',
+          create_password: 'Password',
+          create_confirm_password: 'Confirm Password',
+          create_account_save: 'Create Account',
+          logout_confirm_title: 'Confirm Logout',
+          logout_confirm_message: 'Are you sure you want to logout',
+          yes_logout: 'Logout',
+          no_cancel: 'Cancel',
+          savings_goal_title: 'Set Savings Goal',
+          update_goal: 'Update Goal',
+          export_transactions: 'Export CSV 📥',
+          search_transactions: 'Search transactions...',
+          invalid_amount: 'Invalid amount!',
+          deposit_success: 'Deposit successful!',
+          withdraw_success: 'Withdrawal successful!',
+          transfer_success: 'Transfer successful!',
+          insufficient_balance: 'Insufficient balance!',
+          invalid_credentials: 'Invalid credentials!',
+          password_changed: 'Password changed successfully!',
+          password_mismatch: 'New passwords do not match!',
+          incorrect_current_password: 'Current password is incorrect!',
+          enter_all_fields: 'Please fill all required fields!',
+          invalid_account: 'Account not found!',
+          amount_must_positive: 'Amount must be greater than zero!',
+          transfer_to_self: 'Cannot transfer to the same account!',
+          account_exists: 'Account number already exists!',
+          account_created: 'Account created successfully! Please login.',
+          savings_goal_updated: 'Savings goal updated!',
+          password_strength_weak: 'Password strength: Weak',
+          password_strength_medium: 'Password strength: Medium',
+          password_strength_strong: 'Password strength: Strong',
+          password_too_short: 'Password must be at least 8 characters!',
+          no_transactions: 'No transactions found.'
+        },
+        hi: {
+          login_title: 'Krish बैंक में लॉगिन करें 🔐',
+          acc_num_placeholder: 'खाता संख्या',
+          password_placeholder: 'पासवर्ड',
+          login_btn: 'लॉगिन 🔓',
+          create_account_btn: 'खाता बनाएं 🆕',
+          mfa_title: 'मल्टी-फैक्टर प्रमाणीकरण',
+          mfa_instructions: 'अपने रजिस्टर्ड डिवाइस पर भेजा गया 6-अंकों का कोड दर्ज करें। (डेमो कोड: 123456)',
+          mfa_verify: 'सत्यापित करें ✅',
+          mfa_cancel: 'रद्द करें ❌',
+          welcome: 'स्वागत है',
+          account_number: 'खाता संख्या',
+          balance: 'शेष राशि',
+          savings_goal: 'बचत लक्ष्य',
+          logout: 'लॉगआउट 🚪',
+          change_password: 'पासवर्ड बदलें 🔒',
+          tabs: ['खाता देखें 👁️', 'जमा करें 💰', 'निकालें 💸', 'स्थानांतरित करें 🔄', 'बचत लक्ष्य 🎯'],
+          deposit_now: 'अब जमा करें',
+          withdraw_now: 'अब निकालें',
+          send_transfer: 'स्थानांतरित करें',
+          transaction_history: 'लेन-देन इतिहास 📜',
+          balance_history: 'शेष इतिहास 📈',
+          change_password_title: 'पासवर्ड बदलें 🔒',
+          current_password: 'वर्तमान पासवर्ड',
+          new_password: 'नया पासवर्ड',
+          confirm_password: 'नया पासवर्ड पुष्टि करें',
+          save_password: 'पासवर्ड सहेजें',
+          cancel: 'रद्द करें',
+          create_account_title: 'नया खाता बनाएं 🆕',
+          create_acc_name: 'पूरा नाम',
+          create_acc_num: 'खाता संख्या',
+          create_password: 'पासवर्ड',
+          create_confirm_password: 'पासवर्ड पुष्टि करें',
+          create_account_save: 'खाता बनाएं',
+          logout_confirm_title: 'लॉगआउट की पुष्टि करें',
+          logout_confirm_message: 'क्या आप वाकई लॉगआउट करना चाहते हैं',
+          yes_logout: 'लॉगआउट',
+          no_cancel: 'रद्द करें',
+          savings_goal_title: 'बचत लक्ष्य निर्धारित करें',
+          update_goal: 'लक्ष्य अपडेट करें',
+          export_transactions: 'CSV निर्यात करें 📥',
+          search_transactions: 'लेन-देन खोजें...',
+          invalid_amount: 'अमान्य राशि!',
+          deposit_success: 'जमा सफल!',
+          withdraw_success: 'निकासी सफल!',
+          transfer_success: 'स्थानांतरण सफल!',
+          insufficient_balance: 'पर्याप्त शेष राशि नहीं!',
+          invalid_credentials: 'अमान्य प्रमाण-पत्र!',
+          password_changed: 'पासवर्ड सफलतापूर्वक बदला गया!',
+          password_mismatch: 'नए पासवर्ड मेल नहीं खाते!',
+          incorrect_current_password: 'वर्तमान पासवर्ड गलत है!',
+          enter_all_fields: 'कृपया सभी आवश्यक फ़ील्ड भरें!',
+          invalid_account: 'खाता नहीं मिला!',
+          amount_must_positive: 'राशि शून्य से अधिक होनी चाहिए!',
+          transfer_to_self: 'स्वयं के खाते में स्थानांतरण नहीं कर सकते!',
+          account_exists: 'खाता संख्या पहले से मौजूद है!',
+          account_created: 'खाता सफलतापूर्वक बनाया गया! कृपया लॉगिन करें।',
+          savings_goal_updated: 'बचत लक्ष्य अपडेट किया गया!',
+          password_strength_weak: 'पासवर्ड की ताकत: कमजोर',
+          password_strength_medium: 'पासवर्ड की ताकत: मध्यम',
+          password_strength_strong: 'पासवर्ड की ताकत: मजबूत',
+          password_too_short: 'पासवर्ड कम से कम 8 अक्षरों का होना चाहिए!',
+          no_transactions: 'कोई लेन-देन नहीं मिला।'
+        }
+      };
+
+      function t(key) {
+        return translations[language][key] || key;
+      }
+
+      // ======== ONBOARDING ========
+      function onboarding() {
+        if (localStorage.getItem(onboardingKey)) return;
+        showToast(language === 'en' ? 
+          'Welcome to Krish Bank! Use your account number and password to login.' : 
+          'Manish बैंक में आपका स्वागत है! लॉगिन करने के लिए खाता संख्या और पासवर्ड का उपयोग करें।', 'info');
+        localStorage.setItem(onboardingKey, 'true');
+      }
+
+      // ======== INITIAL SETUP ========
+      function setupUITexts() {
+        loginSection.querySelector('h2').textContent = t('login_title');
+        loginAccInput.placeholder = t('acc_num_placeholder');
+        loginPwInput.placeholder = t('password_placeholder');
+        loginBtn.textContent = t('login_btn');
+        createAccountBtn.textContent = t('create_account_btn');
+        mfaSection.querySelector('h2').textContent = t('mfa_title');
+        mfaSection.querySelector('p').textContent = t('mfa_instructions');
+        mfaVerifyBtn.textContent = t('mfa_verify');
+        mfaCancelBtn.textContent = t('mfa_cancel');
+        logoutBtn.textContent = t('logout');
+        changePasswordBtn.textContent = t('change_password');
+        createAccountModal.querySelector('h2').textContent = t('create_account_title');
+        createAccNameInput.placeholder = t('create_acc_name');
+        createAccNumInput.placeholder = t('create_acc_num');
+        createPasswordInput.placeholder = t('create_password');
+        createConfirmPasswordInput.placeholder = t('create_confirm_password');
+        createAccountSaveBtn.textContent = t('create_account_save');
+        createAccountCancelBtn.textContent = t('cancel');
+        sidebarBtns.forEach((btn, i) => btn.textContent = t('tabs')[i]);
+        depositBtn.textContent = t('deposit_now');
+        withdrawBtn.textContent = t('withdraw_now');
+        transferBtn.textContent = t('send_transfer');
+        savingsGoalBtn.textContent = t('update_goal');
+        exportTransactionsBtn.textContent = t('export_transactions');
+        transactionSearch.placeholder = t('search_transactions');
+      }
+
+      // ======== ACCOUNT MANAGEMENT ========
+      function createAccount(accNum, name, password) {
+        accounts.set(accNum, {
+          name,
+          password,
+          balance: 0,
+          transactions: [],
+          avatar: 'https://i.pravatar.cc/100',
+          savingsGoal: 1000,
+        });
+        saveAccounts();
+      }
+
+      function addTransaction(accNum, type, amount, details = '') {
+        if (!accounts.has(accNum)) return;
+        const account = accounts.get(accNum);
+        const now = new Date().toISOString();
+        account.transactions.push({ type, amount, details, date: now });
+        saveAccounts();
+      }
+
+      // ======== AUTHENTICATION ========
+      function authenticate(accNum, password) {
+        if (!accounts.has(accNum)) return false;
+        return accounts.get(accNum).password === password;
+      }
+
+      // ======== LOGIN FLOW ========
+      let tempLoginAcc = null;
+
+      loginBtn.addEventListener('click', () => {
+        const accNum = Number(loginAccInput.value.trim());
+        const password = loginPwInput.value.trim();
+        if (!accNum || !password) {
+          showToast(t('enter_all_fields'), 'error');
+          return;
+        }
+        if (!accounts.has(accNum)) {
+          showToast(t('invalid_account'), 'error');
+          return;
+        }
+        if (!authenticate(accNum, password)) {
+          showToast(t('invalid_credentials'), 'error');
+          return;
+        }
+        tempLoginAcc = accNum;
+        gsap.to(loginSection, { opacity: 0, y: 20, duration: 0.3, onComplete: () => {
+          loginSection.classList.add('hidden');
+          mfaSection.classList.remove('hidden');
+          gsap.fromTo(mfaSection, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 });
+          mfaCodeInput.focus();
+        }});
+      });
+
+      mfaVerifyBtn.addEventListener('click', () => {
+        const code = mfaCodeInput.value.trim();
+        if (code !== '123456') {
+          showToast('❌ Incorrect MFA code!', 'error');
+          return;
+        }
+        loggedInUser = { accNum: tempLoginAcc, data: accounts.get(tempLoginAcc) };
+        saveLoggedIn(loggedInUser.accNum);
+        tempLoginAcc = null;
+        gsap.to(mfaSection, { opacity: 0, y: 20, duration: 0.3, onComplete: () => {
+          mfaSection.classList.add('hidden');
+          showDashboard();
+          onboarding();
+        }});
+      });
+
+      mfaCancelBtn.addEventListener('click', () => {
+        gsap.to(mfaSection, { opacity: 0, y: 20, duration: 0.3, onComplete: () => {
+          mfaSection.classList.add('hidden');
+          loginSection.classList.remove('hidden');
+          gsap.fromTo(loginSection, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 });
+          tempLoginAcc = null;
+        }});
+      });
+
+      // ======== CREATE ACCOUNT ========
+      createAccountBtn.addEventListener('click', () => {
+        createAccountModal.hidden = false;
+        gsap.to(createAccountModal, { opacity: 1, duration: 0.4 });
+        createAccountModal.classList.add('show');
+        createAccNameInput.focus();
+      });
+
+      createAccountSaveBtn.addEventListener('click', () => {
+        const name = createAccNameInput.value.trim();
+        const accNum = Number(createAccNumInput.value.trim());
+        const password = createPasswordInput.value.trim();
+        const confirmPassword = createConfirmPasswordInput.value.trim();
+        if (!name || !accNum || !password || !confirmPassword) {
+          showToast(t('enter_all_fields'), 'error');
+          return;
+        }
+        if (accounts.has(accNum)) {
+          showToast(t('account_exists'), 'error');
+          return;
+        }
+        if (password !== confirmPassword) {
+          showToast(t('password_mismatch'), 'error');
+          return;
+        }
+        const { isValid, strength } = validatePassword(password);
+        if (!isValid) {
+          showToast(t('password_too_short'), 'error');
+          return;
+        }
+        createAccount(accNum, name, password);
+        showToast(t('account_created'), 'success');
+        gsap.to(createAccountModal, { opacity: 0, duration: 0.4, onComplete: () => {
+          createAccountModal.hidden = true;
+          createAccountModal.classList.remove('show');
+          loginAccInput.value = accNum;
+          loginPwInput.value = '';
+          loginAccInput.focus();
+        }});
+      });
+
+      createAccountCancelBtn.addEventListener('click', () => {
+        gsap.to(createAccountModal, { opacity: 0, duration: 0.4, onComplete: () => {
+          createAccountModal.hidden = true;
+          createAccountModal.classList.remove('show');
+        }});
+      });
+
+      createPasswordInput.addEventListener('input', () => {
+        const { strength } = validatePassword(createPasswordInput.value);
+        createPasswordStrength.textContent = t(`password_strength_${strength.toLowerCase()}`);
+      });
+
+      createPwToggle.addEventListener('click', () => {
+        if (createPasswordInput.type === 'password') {
+          createPasswordInput.type = 'text';
+          createConfirmPasswordInput.type = 'text';
+          createPwToggle.textContent = '🙈';
+        } else {
+          createPasswordInput.type = 'password';
+          createConfirmPasswordInput.type = 'password';
+          createPwToggle.textContent = '👁️';
+        }
+      });
+
+      // ======== DASHBOARD SHOW ========
+      function showDashboard() {
+        if (!loggedInUser) {
+          showToast(t('invalid_credentials'), 'error');
+          showLogin();
+          return;
+        }
+        loginSection.classList.add('hidden');
+        mfaSection.classList.add('hidden');
+        dashboardSection.classList.remove('hidden');
+        sidebar.classList.remove('hidden');
+        updateUserProfileUI();
+        switchTab('view-account');
+        gsap.from('.glass-card', { opacity: 0, y: 30, stagger: 0.1, duration: 0.5 });
+      }
+
+      function showLogin() {
+        dashboardSection.classList.add('hidden');
+        mfaSection.classList.add('hidden');
+        createAccountModal.hidden = true;
+        createAccountModal.classList.remove('show');
+        sidebar.classList.add('hidden');
+        loginSection.classList.remove('hidden');
+        loginAccInput.value = '';
+        loginPwInput.value = '';
+        gsap.from(loginSection, { opacity: 0, y: 20, duration: 0.3 });
+      }
+
+      // ======== UPDATE USER PROFILE UI ========
+      function updateUserProfileUI() {
+        const user = loggedInUser.data;
+        userNameDisplay.textContent = user.name;
+        userAccNumDisplay.textContent = loggedInUser.accNum;
+        gsap.to(userBalanceDisplay, { 
+          innerText: user.balance.toFixed(2), 
+          duration: 0.5, 
+          snap: { innerText: 0.01 }, 
+          onStart: () => userBalanceDisplay.textContent = formatCurrency(user.balance) 
+        });
+        profilePic.src = user.avatar || 'https://i.pravatar.cc/100';
+        updateSavingsProgress();
+        updateAccountDetails();
+        updateTransactionHistory();
+        updateBalanceChart();
+      }
+
+      // ======== TABS MANAGEMENT ========
+      function switchTab(tabId) {
+        sidebarBtns.forEach(btn => btn.classList.remove('active'));
+        tabContents.forEach(c => c.classList.add('hidden'));
+        const btn = [...sidebarBtns].find(b => b.dataset.tab === tabId);
+        if (btn) btn.classList.add('active');
+        const content = document.getElementById(tabId);
+        if (content) {
+          content.classList.remove('hidden');
+          gsap.from(content, { opacity: 0, x: 20, duration: 0.3 });
+        }
+      }
+      sidebarBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.dataset.tab);
+          if (window.innerWidth < 768) {
+            sidebar.classList.add('hidden');
+          }
+        });
+      });
+
+      // ======== SIDBAR TOGGLE ========
+      sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden');
+        gsap.fromTo(sidebar, { x: -250 }, { x: 0, duration: 0.3 });
+      });
+
+      // ======== ACCOUNT DETAILS ========
+      function updateAccountDetails() {
+        const user = loggedInUser.data;
+        accountDetailsDiv.innerHTML = `
+          <p><strong>${t('account_number')}:</strong> ${loggedInUser.accNum}</p>
+          <p><strong>${t('welcome')}:</strong> ${user.name}</p>
+          <p><strong>${t('balance')}:</strong> ${formatCurrency(user.balance)}</p>
+        `;
+      }
+
+      // ======== TRANSACTION HISTORY ========
+      function updateTransactionHistory() {
+        const user = loggedInUser.data;
+        const search = transactionSearch.value.toLowerCase();
+        const filter = transactionFilter.value;
+        transactionHistoryUl.innerHTML = '';
+        const filteredTx = [...user.transactions]
+          .sort((a, b) => new Date(b.date) - new Date(a.date))
+          .filter(tx => (filter === 'all' || tx.type === filter) && 
+                       (tx.type.toLowerCase().includes(search) || tx.details.toLowerCase().includes(search)));
+        if (filteredTx.length === 0) {
+          transactionHistoryUl.innerHTML = `<li class="text-center italic text-gray-400">${t('no_transactions')}</li>`;
+          return;
+        }
+        filteredTx.forEach(tx => {
+          const date = new Date(tx.date).toLocaleString(language === 'en' ? 'en-US' : 'hi-IN');
+          const typeEmoji = {
+            deposit: '💰',
+            withdraw: '💸',
+            transfer_sent: '➡️',
+            transfer_received: '⬅️',
+            change_password: '🔒'
+          }[tx.type] || 'ℹ️';
+          let details = tx.details ? ` — ${tx.details}` : '';
+          transactionHistoryUl.insertAdjacentHTML('beforeend', `
+            <li class="flex justify-between px-4 py-2 rounded bg-gray-700/50 hover:bg-gray-600/50 transition">
+              <span>${typeEmoji} ${tx.type.replace('_', ' ').toUpperCase()}</span>
+              <span>${formatCurrency(tx.amount)}</span>
+              <span class="italic text-xs">${date}${details}</span>
+            </li>
+          `);
+        });
+      }
+
+      transactionSearch.addEventListener('input', updateTransactionHistory);
+      transactionFilter.addEventListener('change', updateTransactionHistory);
+
+      // ======== EXPORT TRANSACTIONS ========
+      exportTransactionsBtn.addEventListener('click', () => {
+        const user = loggedInUser.data;
+        const csv = [
+          ['Type', 'Amount', 'Details', 'Date'],
+          ...user.transactions.map(tx => [
+            tx.type,
+            tx.amount,
+            tx.details || '',
+            new Date(tx.date).toLocaleString()
+          ])
+        ].map(row => row.join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `transactions_${loggedInUser.accNum}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // ======== BALANCE HISTORY CHART ========
+      function updateBalanceChart() {
+        const user = loggedInUser.data;
+        let dates = [];
+        let balances = [];
+        let runningBalance = 0;
+        const txs = [...user.transactions].sort((a, b) => new Date(a.date) - new Date(b.date));
+        if (txs.length === 0) {
+          dates = [new Date().toLocaleDateString()];
+          balances = [0];
+        } else {
+          for (const tx of txs) {
+            if (tx.type === 'deposit' || tx.type === 'transfer_received') runningBalance += tx.amount;
+            else if (tx.type === 'withdraw' || tx.type === 'transfer_sent') runningBalance -= tx.amount;
+            dates.push(new Date(tx.date).toLocaleDateString());
+            balances.push(runningBalance);
+          }
+        }
+        if (balanceChart) balanceChart.destroy();
+        balanceChart = new Chart(balanceChartCtx, {
+          type: 'line',
+          data: {
+            labels: dates,
+            datasets: [{
+              label: t('balance'),
+              data: balances,
+              borderColor: '#8b5cf6',
+              backgroundColor: 'rgba(59, 130, 246, 0.3)',
+              fill: true,
+              tension: 0.4,
+              pointRadius: 5,
+              pointHoverRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { labels: { color: body.classList.contains('light') ? '#1e293b' : '#f8fafc', font: { size: 14 } } },
+              tooltip: { mode: 'index', intersect: false, backgroundColor: 'rgba(0, 0, 0, 0.8)' }
+            },
+            scales: {
+              x: { ticks: { color: body.classList.contains('light') ? '#1e293b' : '#f8fafc' } },
+              y: { ticks: { color: body.classList.contains('light') ? '#1e293b' : '#f8fafc' } }
+            },
+            interaction: { mode: 'nearest', axis: 'x', intersect: false },
+            animation: { duration: 1000 }
+          }
+        });
+      }
+
+      // ======== DEPOSIT ========
+      depositBtn.addEventListener('click', () => {
+        const amt = Number(depositAmountInput.value);
+        if (!validateAmount(amt)) {
+          showToast(t('invalid_amount'), 'error');
+          return;
+        }
+        const user = loggedInUser.data;
+        user.balance += amt;
+        addTransaction(loggedInUser.accNum, 'deposit', amt);
+        updateUserProfileUI();
+        depositAmountInput.value = '';
+        showToast(t('deposit_success'), 'success');
+      });
+
+      // ======== WITHDRAW ========
+      withdrawBtn.addEventListener('click', () => {
+        const amt = Number(withdrawAmountInput.value);
+        if (!validateAmount(amt)) {
+          showToast(t('invalid_amount'), 'error');
+          return;
+        }
+        const user = loggedInUser.data;
+        if (user.balance < amt) {
+          showToast(t('insufficient_balance'), 'error');
+          return;
+        }
+        user.balance -= amt;
+        addTransaction(loggedInUser.accNum, 'withdraw', amt);
+        updateUserProfileUI();
+        withdrawAmountInput.value = '';
+        showToast(t('withdraw_success'), 'success');
+      });
+
+      // ======== TRANSFER ========
+      transferBtn.addEventListener('click', () => {
+        const toAcc = Number(transferToAccInput.value.trim());
+        const amt = Number(transferAmountInput.value);
+        if (!toAcc || !validateAmount(amt)) {
+          showToast(t('enter_all_fields'), 'error');
+          return;
+        }
+        if (!accounts.has(toAcc)) {
+          showToast(t('invalid_account'), 'error');
+          return;
+        }
+        if (toAcc === loggedInUser.accNum) {
+          showToast(t('transfer_to_self'), 'error');
+          return;
+        }
+        const sender = loggedInUser.data;
+        if (sender.balance < amt) {
+          showToast(t('insufficient_balance'), 'error');
+          return;
+        }
+        const receiver = accounts.get(toAcc);
+        sender.balance -= amt;
+        receiver.balance += amt;
+        addTransaction(loggedInUser.accNum, 'transfer_sent', amt, `To ${receiver.name} (${toAcc})`);
+        addTransaction(toAcc, 'transfer_received', amt, `From ${sender.name} (${loggedInUser.accNum})`);
+        updateUserProfileUI();
+        transferToAccInput.value = '';
+        transferAmountInput.value = '';
+        showToast(t('transfer_success'), 'success');
+        animateCoinTransfer();
+      });
+
+      // ======== COIN FLYING ANIMATION ========
+      function animateCoinTransfer() {
+        const coin = document.createElement('div');
+        coin.className = 'coin';
+        coin.style.cssText = `
+          position: fixed;
+          width: 30px;
+          height: 30px;
+          background: radial-gradient(circle at center, #facc15, #b45309);
+          border-radius: 50%;
+          box-shadow: inset 0 0 5px #fbbf24;
+          z-index: 10000;
+        `;
+        document.body.appendChild(coin);
+        const btnRect = transferBtn.getBoundingClientRect();
+        coin.style.left = `${btnRect.left + btnRect.width / 2}px`;
+        coin.style.top = `${btnRect.top}px`;
+        gsap.to(coin, {
+          x: (Math.random() * 200) - 100,
+          y: -150,
+          scale: 0,
+          opacity: 0,
+          duration: 1.5,
+          ease: 'power2.out',
+          onComplete: () => coin.remove()
+        });
+      }
+
+      // ======== SAVINGS GOAL ========
+      savingsGoalBtn.addEventListener('click', () => {
+        const goal = Number(savingsGoalInput.value);
+        if (!validateAmount(goal)) {
+          showToast(t('invalid_amount'), 'error');
+          return;
+        }
+        loggedInUser.data.savingsGoal = goal;
+        saveAccounts();
+        updateSavingsProgress();
+        savingsGoalInput.value = '';
+        showToast(t('savings_goal_updated'), 'success');
+      });
+
+      function updateSavingsProgress() {
+        const user = loggedInUser.data;
+        const goal = user.savingsGoal || 1000;
+        const progress = Math.min(100, (user.balance / goal) * 100);
+        const circumference = 2 * Math.PI * 44;
+        savingsProgressCircle.setAttribute('stroke-dasharray', `${circumference} ${circumference}`);
+        savingsProgressCircle.setAttribute('stroke-dashoffset', circumference * (1 - progress / 100));
+        savingsText.textContent = `${progress.toFixed(1)}%`;
+      }
+
+      // ======== LOGOUT ========
+      logoutBtn.addEventListener('click', () => {
+        logoutUserNameSpan.textContent = loggedInUser.data.name;
+        logoutModal.hidden = false;
+        gsap.to(logoutModal, { opacity: 1, duration: 0.4 });
+        logoutModal.classList.add('show');
+      });
+      logoutConfirmBtn.addEventListener('click', () => {
+        clearLoggedIn();
+        loggedInUser = null;
+        gsap.to(logoutModal, { opacity: 0, duration: 0.4, onComplete: () => {
+          logoutModal.hidden = true;
+          logoutModal.classList.remove('show');
+          showLogin();
+        }});
+      });
+      logoutCancelBtn.addEventListener('click', () => {
+        gsap.to(logoutModal, { opacity: 0, duration: 0.4, onComplete: () => {
+          logoutModal.hidden = true;
+          logoutModal.classList.remove('show');
+        }});
+      });
+
+      // ======== CHANGE PASSWORD ========
+      changePasswordBtn.addEventListener('click', () => {
+        changePasswordModal.hidden = false;
+        gsap.to(changePasswordModal, { opacity: 1, duration: 0.4 });
+        changePasswordModal.classList.add('show');
+        currentPasswordInput.value = '';
+        newPasswordInput.value = '';
+        confirmPasswordInput.value = '';
+      });
+      changePasswordCancelBtn.addEventListener('click', () => {
+        gsap.to(changePasswordModal, { opacity: 0, duration: 0.4, onComplete: () => {
+          changePasswordModal.hidden = true;
+          changePasswordModal.classList.remove('show');
+        }});
+      });
+      changePasswordSaveBtn.addEventListener('click', () => {
+        const current = currentPasswordInput.value.trim();
+        const newPw = newPasswordInput.value.trim();
+        const confirmPw = confirmPasswordInput.value.trim();
+        if (!current || !newPw || !confirmPw) {
+          showToast(t('enter_all_fields'), 'error');
+          return;
+        }
+        if (current !== loggedInUser.data.password) {
+          showToast(t('incorrect_current_password'), 'error');
+          return;
+        }
+        if (newPw !== confirmPw) {
+          showToast(t('password_mismatch'), 'error');
+          return;
+        }
+        const { isValid } = validatePassword(newPw);
+        if (!isValid) {
+          showToast(t('password_too_short'), 'error');
+          return;
+        }
+        loggedInUser.data.password = newPw;
+        addTransaction(loggedInUser.accNum, 'change_password', 0);
+        saveAccounts();
+        showToast(t('password_changed'), 'success');
+        gsap.to(changePasswordModal, { opacity: 0, duration: 0.4, onComplete: () => {
+          changePasswordModal.hidden = true;
+          changePasswordModal.classList.remove('show');
+        }});
+      });
+
+      newPasswordInput.addEventListener('input', () => {
+        const { strength } = validatePassword(newPasswordInput.value);
+        passwordStrength.textContent = t(`password_strength_${strength.toLowerCase()}`);
+      });
+
+      // ======== PROFILE AVATAR UPLOAD ========
+      profilePic.addEventListener('click', () => avatarUploadInput.click());
+      profilePic.addEventListener('keypress', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          avatarUploadInput.click();
+        }
+      });
+      avatarUploadInput.addEventListener('change', () => {
+        const file = avatarUploadInput.files[0];
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Invalid image file!', 'error');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = e => {
+          loggedInUser.data.avatar = e.target.result;
+          profilePic.src = e.target.result;
+          saveAccounts();
+          showToast('Avatar updated! 🎨', 'success');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // ======== PASSWORD TOGGLE ========
+      loginPwToggle.addEventListener('click', () => {
+        if (loginPwInput.type === 'password') {
+          loginPwInput.type = 'text';
+          loginPwToggle.textContent = '🙈';
+        } else {
+          loginPwInput.type = 'password';
+          loginPwToggle.textContent = '👁️';
+        }
+      });
+
+      // ======== THEME TOGGLE ========
+      themeToggleBtn.addEventListener('click', toggleTheme);
+
+      // ======== LANGUAGE TOGGLE ========
+      langToggleBtn.addEventListener('click', () => {
+        language = language === 'en' ? 'hi' : 'en';
+        localStorage.setItem('krish_bank_lang', language);
+        setupUITexts();
+        updateUserProfileUI();
+        onboarding();
+      });
+
+      // ======== LOGIN PAGE ANIMATION ========
+      function initLoginAnimation() {
+        const canvas = document.createElement('canvas');
+        loginAnimation.appendChild(canvas);
+        canvas.width = loginAnimation.offsetWidth;
+        canvas.height = loginAnimation.offsetHeight;
+        const ctx = canvas.getContext('2d');
+        
+        const particles = [];
+        const particleCount = 50;
+        
+        for (let i = 0; i < particleCount; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 3 + 1,
+            speedX: Math.random() * 1 - 0.5,
+            speedY: Math.random() * 1 - 0.5
+          });
+        }
+        
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = '#8b5cf6';
+            ctx.fill();
+            
+            p.x += p.speedX;
+            p.y += p.speedY;
+            
+            if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+            if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+          }
+          
+          requestAnimationFrame(animate);
+        }
+        
+        animate();
+        
+        window.addEventListener('resize', () => {
+          canvas.width = loginAnimation.offsetWidth;
+          canvas.height = loginAnimation.offsetHeight;
+        });
+      }
+
+      // ======== ON PAGE LOAD ========
+      function initialize() {
+        loadAccounts();
+        setupUITexts();
+        loadTheme();
+        initLoginAnimation();
+
+        if (accounts.size === 0) {
+          createAccount(1001, 'Manish', 'Manish@123');
+          createAccount(1002, 'Amit', 'Amit@456');
+          createAccount(1003, 'Neha', 'Neha@789');
+          saveAccounts();
+        }
+
+        const loggedInAccNum = loadLoggedIn();
+        if (loggedInAccNum) {
+          loggedInUser = { accNum: loggedInAccNum, data: accounts.get(loggedInAccNum) };
+          showDashboard();
+          onboarding();
+        } else {
+          showLogin();
+        }
+      }
+
+      // Initialize
+      initialize();
+    })();
+  </script>
+</body>
+</html>
+
